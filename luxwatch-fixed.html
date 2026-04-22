@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORTEM — Swiss Precision Timepieces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0B;
+    --carbon: #111214;
+    --charcoal: #1A1C1F;
+    --gunmetal: #2A2E35;
+    --steel: #3C434D;
+    --silver: #B8BDC6;
+    --cool-silver: #D2D7DE;
+    --offwhite: #F3F4F6;
+    --gray-text: #9AA1AA;
+    --gold: #B89B5E;
+    --bronze: #8A6A43;
+    --blue-steel: #6E7C8E;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--offwhite);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: auto;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(184,155,94,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10,10,11,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+    border-bottom: 1px solid rgba(184,155,94,0.08);
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    padding: 16px 32px;
+    background: rgba(10,10,11,0.97);
+    border-bottom-color: rgba(184,155,94,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.25em;
+    color: var(--offwhite);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 48px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-actions {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .nav-actions a {
+    color: var(--gray-text);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-actions a:hover { color: var(--gold); }
+  .nav-btn {
+    padding: 10px 24px;
+    border: 1px solid rgba(184,155,94,0.4);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: auto;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .nav-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(42,46,53,0.6) 0%, transparent 70%),
+                radial-gradient(ellipse 30% 40% at 30% 80%, rgba(184,155,94,0.04) 0%, transparent 60%);
+  }
+  .hero-text {
+    padding: 128px 24px 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--offwhite);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-headline em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--silver);
+    font-size: 0.75em;
+    display: block;
+  }
+  .hero-sub {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--gray-text);
+    max-width: 380px;
+    margin-bottom: 52px;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-ctas {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { background: #c9ab6b; }
+  .btn-secondary {
+    color: var(--gray-text);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-secondary span {
+    width: 28px; height: 1px;
+    background: currentColor;
+    transition: width 0.3s;
+  }
+  .btn-secondary:hover { color: var(--offwhite); }
+  .btn-secondary:hover span { width: 44px; }
+
+  .hero-image {
+    position: relative;
+    min-height: 55vh;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .hero-image img {
+    width: 90%;
+    max-width: 580px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.8)) drop-shadow(0 0 60px rgba(184,155,94,0.08));
+    animation: floatWatch 6s ease-in-out infinite, fadeIn 1.5s ease 0.2s both;
+    transform-origin: center;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 100px;
+    display: flex; align-items: center; gap: 14px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(180deg, transparent, var(--gold));
+  }
+  .hero-scroll span {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    writing-mode: vertical-rl;
+  }
+
+  /* BRAND BAR */
+  .brand-bar {
+    padding: 20px 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--carbon);
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden;
+  }
+  .brand-bar-item {
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    white-space: nowrap;
+  }
+  .brand-bar-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 96px 24px; }
+  @media (min-width: 900px) { section { padding: 120px 72px; } }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .section-eyebrow span {
+    font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--offwhite);
+    margin-bottom: 24px;
+  }
+  .section-sub {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--gray-text);
+    max-width: 520px;
+    letter-spacing: 0.03em;
+  }
+
+  /* COLLECTION */
+  .collection { background: var(--carbon); }
+  .collection-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 80px;
+  }
+  .watch-card {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    cursor: auto;
+    transition: all 0.5s ease;
+  }
+  .watch-card:first-child {
+    grid-row: span 2;
+    grid-column: span 1;
+  }
+  .watch-card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+    display: block;
+    background: var(--gunmetal);
+  }
+  .watch-card:first-child .watch-card-img { aspect-ratio: unset; height: 100%; }
+  .watch-card:hover .watch-card-img { transform: scale(1.05); }
+  .watch-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(10,10,11,0.92) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+  }
+  .watch-card-tag {
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .watch-card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    color: var(--offwhite);
+    margin-bottom: 6px;
+  }
+  .watch-card-desc {
+    font-size: 14px;
+    color: var(--gray-text);
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .watch-card-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .watch-card-cta::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .watch-card:hover .watch-card-cta { color: var(--gold); }
+  .watch-card:hover .watch-card-cta::after { transform: translateX(6px); }
+  .watch-card-border {
+    position: absolute; inset: 0;
+    border: 1px solid transparent;
+    transition: border-color 0.4s;
+    pointer-events: none;
+  }
+  .watch-card:hover .watch-card-border { border-color: rgba(184,155,94,0.25); }
+
+  /* CRAFTSMANSHIP */
+  .craftsmanship { background: var(--black); }
+  .craft-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: end;
+    margin-bottom: 100px;
+  }
+  .craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 3px;
+  }
+  .craft-item {
+    position: relative;
+    overflow: hidden;
+    cursor: auto;
+  }
+  .craft-item img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.75) contrast(1.1);
+    transition: all 0.6s ease;
+  }
+  .craft-item:hover img { filter: brightness(0.9) contrast(1.05); transform: scale(1.04); }
+  .craft-item-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px 24px;
+    background: linear-gradient(0deg, rgba(10,10,11,0.9), transparent);
+  }
+  .craft-item-label h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--offwhite);
+    margin-bottom: 4px;
+  }
+  .craft-item-label p {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gray-text);
+    text-transform: uppercase;
+  }
+
+  /* HERITAGE */
+  .heritage {
+    background: var(--charcoal);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+  .heritage-text {
+    padding: 120px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--charcoal);
+  }
+  .heritage-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    color: rgba(184,155,94,0.12);
+    margin-bottom: -20px;
+    letter-spacing: 0.02em;
+  }
+  .heritage-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cool-silver);
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+  .heritage-body {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--gray-text);
+    max-width: 440px;
+    margin-bottom: 48px;
+    letter-spacing: 0.04em;
+  }
+  .heritage-stats {
+    display: flex; gap: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.05em;
+    color: var(--offwhite);
+    line-height: 1;
+  }
+  .stat-number span { font-size: 24px; color: var(--gold); }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    margin-top: 6px;
+  }
+  .heritage-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .heritage-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.1) saturate(0.7);
+  }
+  .heritage-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--charcoal) 0%, transparent 30%),
+                linear-gradient(0deg, rgba(10,10,11,0.5) 0%, transparent 50%);
+  }
+  .heritage-badge {
+    position: absolute; bottom: 48px; right: 48px;
+    width: 100px; height: 100px;
+    border: 1px solid rgba(184,155,94,0.4);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(10,10,11,0.7);
+    backdrop-filter: blur(8px);
+  }
+  .heritage-badge span:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .heritage-badge span:last-child {
+    font-size: 7px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+  }
+
+  /* SPECS */
+  .specs { background: var(--carbon); }
+  .specs-header { margin-bottom: 80px; }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .spec-card {
+    background: var(--charcoal);
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .spec-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .spec-card:hover { background: var(--gunmetal); border-color: rgba(184,155,94,0.2); }
+  .spec-card:hover::before { opacity: 1; }
+  .spec-icon {
+    width: 40px; height: 40px;
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+  .spec-label {
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    margin-bottom: 10px;
+  }
+  .spec-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--offwhite);
+    letter-spacing: 0.04em;
+  }
+  .spec-sub {
+    font-size: 12px;
+    color: var(--gray-text);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: var(--black);
+    text-align: center;
+    padding: 160px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    color: rgba(184,155,94,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cool-silver);
+    max-width: 900px;
+    margin: 0 auto 40px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.02em;
+  }
+  .testimonial-author {
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--charcoal);
+    padding: 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid rgba(184,155,94,0.1);
+  }
+  .newsletter-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--offwhite);
+    margin-bottom: 16px;
+  }
+  .newsletter-sub {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gray-text);
+    letter-spacing: 0.04em;
+  }
+  .newsletter-form {
+    display: flex; gap: 0;
+  }
+  .newsletter-input {
+    flex: 1;
+    padding: 18px 24px;
+    background: var(--gunmetal);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-right: none;
+    color: var(--offwhite);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .newsletter-input::placeholder { color: var(--gray-text); }
+  .newsletter-input:focus { border-color: rgba(184,155,94,0.4); }
+  .newsletter-btn {
+    padding: 18px 32px;
+    background: var(--gold);
+    border: none;
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: auto;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: #c9ab6b; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 80px 100px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.25em;
+    color: var(--offwhite);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .footer-brand-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gray-text);
+    letter-spacing: 0.04em;
+    max-width: 280px;
+    margin-bottom: 32px;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-text);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+  .footer-social:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .footer-col-title {
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--offwhite);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--offwhite); }
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gray-text);
+  }
+  .footer-legal {
+    display: flex; gap: 24px;
+  }
+  .footer-legal a {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--offwhite); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes floatWatch {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-12px) rotate(0.5deg); }
+    66% { transform: translateY(-6px) rotate(-0.3deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* GOLD DIVIDER */
+  .gold-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px;
+    background: var(--gold);
+    z-index: 9999;
+    transition: width 0.1s;
+  }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1.05fr 0.95fr; }
+    .hero-text { padding: 160px 40px 100px 72px; }
+    .hero-image { min-height: 100vh; }
+    .collection-grid { grid-template-columns: repeat(3, 1fr); }
+    .brand-bar { padding: 24px 72px; flex-wrap: nowrap; }
+  }
+  @media (max-width: 899px) {
+    nav { padding: 16px 18px; }
+    nav.scrolled { padding: 14px 18px; }
+    .nav-links, .nav-actions a { display: none; }
+    .nav-actions { gap: 12px; }
+    .nav-btn { padding: 10px 14px; letter-spacing: 0.18em; }
+    .hero-scroll { display: none; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    .hero-image img { width: min(86vw, 440px); }
+    .watch-card:first-child { grid-row: span 1; }
+    .heritage-grid, .atelier-grid, .journal-grid, .footer-grid { grid-template-columns: 1fr !important; }
+  }
+  img[data-fallback] { background: linear-gradient(135deg, rgba(184,155,94,0.08), rgba(42,46,53,0.72)); }
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">VORT<span>E</span>M</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#craftsmanship">Craftsmanship</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+    <li><a href="#specs">Specifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#">Search</a>
+    <a href="#" class="nav-btn">Reserve Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Swiss Precision · Est. 1887</span>
+    </div>
+    <h1 class="hero-headline">
+      Time<br>Is Your<br><em>Legacy</em>
+    </h1>
+    <p class="hero-sub">
+      Each VORTEM timepiece is a testament to over a century of horological mastery — forged in precision, finished by hand, designed to endure generations.
+    </p>
+    <div class="hero-ctas">
+      <a href="#collection" class="btn-primary">Explore Collection</a>
+      <a href="#heritage" class="btn-secondary"><span></span>Our Story</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80"
+      alt="VORTEM Signature Chronograph"
+      loading="eager"
+    >
+  </div>
+</section>
+
+<!-- BRAND BAR -->
+<div class="brand-bar">
+  <span class="brand-bar-item">Swiss Made</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">In-House Movement</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">Sapphire Crystal</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">300M Water Resistance</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">Lifetime Servicing</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">Hand-Finished Movement</span>
+  <div class="brand-bar-dot"></div>
+  <span class="brand-bar-item">72h Power Reserve</span>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span>The Collection</span>
+  </div>
+  <h2 class="section-title reveal">Signature<br>Models</h2>
+  <p class="section-sub reveal">Every model carries the weight of our craftsmanship — designed for those who understand that a watch is not merely a tool, but a declaration.</p>
+
+  <div class="collection-grid">
+    <!-- Card 1 - Large -->
+    <div class="watch-card reveal">
+      <img class="watch-card-img"
+        src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1200&q=80"
+        alt="VORTEM Noir Perpetual">
+      <div class="watch-card-overlay">
+        <div class="watch-card-tag">Limited Edition · 250 Pieces</div>
+        <div class="watch-card-name">Noir Perpetual</div>
+        <div class="watch-card-desc">Perpetual Calendar · Skeleton Dial · Black DLC</div>
+        <a href="#" class="watch-card-cta">Discover</a>
+      </div>
+      <div class="watch-card-border"></div>
+    </div>
+    <!-- Card 2 -->
+    <div class="watch-card reveal">
+      <img class="watch-card-img"
+        src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=1200&q=80"
+        alt="VORTEM Steel Chrono">
+      <div class="watch-card-overlay">
+        <div class="watch-card-tag">Chronograph Series</div>
+        <div class="watch-card-name">Steel Chrono</div>
+        <div class="watch-card-desc">Column-Wheel Chronograph · Titanium Case</div>
+        <a href="#" class="watch-card-cta">Discover</a>
+      </div>
+      <div class="watch-card-border"></div>
+    </div>
+    <!-- Card 3 -->
+    <div class="watch-card reveal">
+      <img class="watch-card-img"
+        src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80"
+        alt="VORTEM Diver Pro">
+      <div class="watch-card-overlay">
+        <div class="watch-card-tag">Diver Collection</div>
+        <div class="watch-card-name">Diver Pro</div>
+        <div class="watch-card-desc">Automatic · 500M · Helium Escape Valve</div>
+        <a href="#" class="watch-card-cta">Discover</a>
+      </div>
+      <div class="watch-card-border"></div>
+    </div>
+    <!-- Card 4 -->
+    <div class="watch-card reveal">
+      <img class="watch-card-img"
+        src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80"
+        alt="VORTEM Classic Reserve">
+      <div class="watch-card-overlay">
+        <div class="watch-card-tag">Classic Series</div>
+        <div class="watch-card-name">Classic Reserve</div>
+        <div class="watch-card-desc">Manual Wind · Exhibition Caseback · Slim Profile</div>
+        <a href="#" class="watch-card-cta">Discover</a>
+      </div>
+      <div class="watch-card-border"></div>
+    </div>
+    <!-- Card 5 -->
+    <div class="watch-card reveal">
+      <img class="watch-card-img"
+        src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=1200&q=80"
+        alt="VORTEM Gold Tourbillon">
+      <div class="watch-card-overlay">
+        <div class="watch-card-tag">Haute Horlogerie</div>
+        <div class="watch-card-name">Gold Tourbillon</div>
+        <div class="watch-card-desc">Flying Tourbillon · 18k Gold · Guilloché Dial</div>
+        <a href="#" class="watch-card-cta">Discover</a>
+      </div>
+      <div class="watch-card-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFTSMANSHIP -->
+<section class="craftsmanship" id="craftsmanship">
+  <div class="craft-header">
+    <div>
+      <div class="section-eyebrow reveal">
+        <div class="section-eyebrow-line"></div>
+        <span>Craftsmanship</span>
+      </div>
+      <h2 class="section-title reveal">Built From<br>Obsession</h2>
+    </div>
+    <div>
+      <p class="section-sub reveal">Every component is inspected under 40× magnification. Surfaces are hand-polished with chamois. Edges are finished with anglage. Our watchmakers spend years mastering a single complication.</p>
+      <div class="gold-divider reveal"></div>
+      <p class="section-sub reveal" style="font-size:11px; letter-spacing:0.08em; color: var(--gray-text);">300+ hours of production · 412 individual components · 12 master watchmakers</p>
+    </div>
+  </div>
+
+  <div class="craft-grid">
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=1200&q=80" alt="Watch Movement">
+      <div class="craft-item-label">
+        <h4>The Movement</h4>
+        <p>In-house Calibre V-8840</p>
+      </div>
+    </div>
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Watch Dial">
+      <div class="craft-item-label">
+        <h4>The Dial</h4>
+        <p>Hand-guillochéd silver</p>
+      </div>
+    </div>
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80" alt="Watch Case">
+      <div class="craft-item-label">
+        <h4>The Case</h4>
+        <p>Grade 5 Titanium finishing</p>
+      </div>
+    </div>
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1200&q=80" alt="Leather Strap">
+      <div class="craft-item-label">
+        <h4>The Strap</h4>
+        <p>Hand-stitched alligator</p>
+      </div>
+    </div>
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=1200&q=80" alt="Crystal Glass">
+      <div class="craft-item-label">
+        <h4>Sapphire Crystal</h4>
+        <p>Double anti-reflective AR</p>
+      </div>
+    </div>
+    <div class="craft-item reveal">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80" alt="Watch Crown">
+      <div class="craft-item-label">
+        <h4>The Crown</h4>
+        <p>Screwdown · screw-lock system</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE -->
+<section class="heritage" id="heritage">
+  <div class="heritage-text">
+    <div class="heritage-year">1887</div>
+    <div class="section-eyebrow" style="margin-bottom:20px;">
+      <div class="section-eyebrow-line"></div>
+      <span>Our Heritage</span>
+    </div>
+    <blockquote class="heritage-quote reveal">
+      "A machine built not for speed, but for the infinite patience of time itself."
+    </blockquote>
+    <p class="heritage-body reveal">
+      VORTEM was founded in the valleys of La Chaux-de-Fonds by master watchmaker Édouard Vortmann. His singular vision: to create timepieces that outlast the hands that made them. Over a century later, every watch still begins with a single master craftsman and ends with the same obsessive standard of perfection.
+    </p>
+    <div class="heritage-stats reveal">
+      <div class="stat-item">
+        <div class="stat-number">138<span>+</span></div>
+        <div class="stat-label">Years of Heritage</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">47<span>k</span></div>
+        <div class="stat-label">Timepieces Created</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">23</div>
+        <div class="stat-label">Master Complications</div>
+      </div>
+    </div>
+  </div>
+  <div class="heritage-img">
+    <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80" alt="Heritage Timepiece">
+    <div class="heritage-img-overlay"></div>
+    <div class="heritage-badge">
+      <span>Swiss</span>
+      <span>Made</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs" id="specs">
+  <div class="specs-header">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span>Technical Excellence</span>
+    </div>
+    <h2 class="section-title reveal">Engineering<br>Mastery</h2>
+  </div>
+  <div class="specs-grid">
+    <div class="spec-card reveal">
+      <div class="spec-label">Movement</div>
+      <div class="spec-value">Calibre V-8840</div>
+      <div class="spec-sub">In-house automatic · 28,800 vph</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Power Reserve</div>
+      <div class="spec-value">72 Hours</div>
+      <div class="spec-sub">Twin barrel · fast-rotating</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Water Resistance</div>
+      <div class="spec-value">300 Metres</div>
+      <div class="spec-sub">ISO 6425 certified diver</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Crystal</div>
+      <div class="spec-value">Sapphire</div>
+      <div class="spec-sub">Double AR · scratch-proof</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Case Diameter</div>
+      <div class="spec-value">41.5 mm</div>
+      <div class="spec-sub">Lug-to-lug 46mm</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Case Material</div>
+      <div class="spec-value">Grade 5 Ti</div>
+      <div class="spec-sub">Titanium · DLC coated option</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Jewels</div>
+      <div class="spec-value">31 Jewels</div>
+      <div class="spec-sub">Incabloc shock-absorber</div>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-label">Strap</div>
+      <div class="spec-value">Alligator</div>
+      <div class="spec-sub">Hand-stitched · folding clasp</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <blockquote class="testimonial-quote reveal">
+    "There are watches that tell time. And there are watches that tell your story. VORTEM is the latter — a precision instrument and a piece of art that will outlive us all."
+  </blockquote>
+  <div class="testimonial-author reveal">— Jean-Pierre Müller · Master Watchmaker, Geneva</div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="contact">
+  <div>
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span>Private Access</span>
+    </div>
+    <h3 class="newsletter-title reveal">Join The<br>Inner Circle</h3>
+    <p class="newsletter-sub reveal">Receive early access to limited editions, private viewings, and exclusive horological insights — reserved for the discerning few.</p>
+  </div>
+  <div>
+    <div class="newsletter-form reveal">
+      <input type="email" class="newsletter-input" placeholder="Your email address">
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+    <p style="font-size:10px; color: var(--gray-text); margin-top:16px; letter-spacing:0.08em;">Strictly confidential. No mass marketing. Only what matters.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand-logo">VORT<span>E</span>M</span>
+      <p class="footer-tagline">Swiss precision timepieces crafted for those who understand that true luxury is measured not in price, but in permanence.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">IG</a>
+        <a href="#" class="footer-social">FB</a>
+        <a href="#" class="footer-social">YT</a>
+        <a href="#" class="footer-social">LI</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#">Noir Perpetual</a></li>
+        <li><a href="#">Steel Chrono</a></li>
+        <li><a href="#">Diver Pro</a></li>
+        <li><a href="#">Classic Reserve</a></li>
+        <li><a href="#">Gold Tourbillon</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Maison</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Heritage</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">The Atelier</a></li>
+        <li><a href="#">Watchmakers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Boutiques</a></li>
+        <li><a href="#">Servicing</a></li>
+        <li><a href="#">Authenticity</a></li>
+        <li><a href="#">Engraving</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 VORTEM SA, La Chaux-de-Fonds, Switzerland. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Legal Notice</a>
+      <a href="#">Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, .watch-card, .craft-item, .spec-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(184,155,94,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(184,155,94,0.4)';
+    });
+  });
+
+  // Scroll progress
+  const progressBar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    progressBar.style.width = pct + '%';
+  });
+
+  // Nav scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => obs.observe(r));
+
+  // Parallax hero image
+  window.addEventListener('scroll', () => {
+    const heroImg = document.querySelector('.hero-image img');
+    if (heroImg) {
+      heroImg.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+    }
+  });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const fallbackSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="#17181b"/><circle cx="820" cy="330" r="210" fill="#b89b5e" opacity="0.13"/><circle cx="360" cy="650" r="180" fill="#6e7c8e" opacity="0.12"/><text x="50%" y="48%" text-anchor="middle" fill="#f3f4f6" font-family="Arial, sans-serif" font-size="58" letter-spacing="8">VORTEM</text><text x="50%" y="56%" text-anchor="middle" fill="#b8bdc6" font-family="Arial, sans-serif" font-size="24" letter-spacing="10">SWISS PRECISION TIMEPIECES</text></svg>`);
+  document.querySelectorAll('img').forEach((img)=>{
+    img.setAttribute('loading','lazy');
+    img.setAttribute('decoding','async');
+    img.setAttribute('data-fallback','true');
+    img.addEventListener('error', ()=>{
+      if (!img.dataset.failed) {
+        img.dataset.failed = '1';
+        img.src = `data:image/svg+xml;charset=UTF-8,${fallbackSvg}`;
+      }
+    }, {once:true});
+  });
+});
+</script>
+
+</body>
+</html>
